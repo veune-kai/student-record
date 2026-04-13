@@ -1,5 +1,17 @@
 <?php
-include 'db.php';
+session_start();
+
+// Redirect to login if not logged in
+if (!isset($_SESSION['username'])) {
+    header("Location: login.php");
+    exit;
+}
+
+// The rest of your code...
+include 'db.php';                                                 
+
+
+
 
 // ----- CREATE -----
 if (isset($_POST['add_student'])) {
@@ -125,6 +137,10 @@ if (!$result) {
     </style>
 </head>
 <body>
+<p style="text-align: right;">
+    Logged in as <?= htmlspecialchars($_SESSION['username']) ?> | 
+    <a href="logout.php">Logout</a>
+</p>
 
 <h2>Add Student</h2>
 <form method="POST">
